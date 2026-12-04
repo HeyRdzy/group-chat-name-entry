@@ -24,6 +24,18 @@
 //     word as the mechanism
 //   - group chat rhythm: short title, often "X & Y", "X (…)", or a plea —
 //     never a slogan, never a caption, never an explanation
+//
+// v2 REVISION (4 Dec, per mock judge #1 verdict on v1):
+//   v1 "Appeals Department (Closed)" scored 18/25 by the independent judge
+//   (builder's self-score 24/25 rejected: C2 and C3 each overrated by 1-2).
+//   Judge's findings: "(Closed)" is a bureaucratic LABEL needing a 2-step
+//   inference, not an instant reversal; the name reads like a Slack channel /
+//   office door plate, not a chat title; and "I Brought Cookies for the
+//   Judge" (~20/25) is actually STRONGER — a concrete bribe image that lands
+//   faster, with a clear human (the briber) and a concrete object (cookies).
+//   All scores below are rescored to the judge's standard: one-beat pleas
+//   cap at C2 3, familiar frames cap at C4 3, the single most default move
+//   in the field caps at C4 2.
 
 import { mkdirSync, writeFileSync } from "node:fs";
 
@@ -47,11 +59,11 @@ const CANDIDATES: Candidate[] = [
   {
     id: "appeals-closed",
     text: "Appeals Department (Closed)",
-    c1: 5, c1Why: "Unmistakably for the chat with the scoring AI: you appeal a grade to the grader. No other chat gets an appeals department.",
-    c2: 4, c2Why: "Quiet reversal: you set up an appeals department and it is already closed — your appeal is denied before you file it. Dry, not a belly laugh, so 4 not 5; but the turn lands on the first read with zero reasoning chain, and the last word ('Closed') IS the payoff.",
-    c3: 5, c3Why: "Perfect group chat rhythm: a bureaucratic title with a parenthetical status, exactly how people name chats. Not a slogan, not a caption.",
-    c4: 5, c4Why: "Fresh: no stock AI gag, no overlord/robot/HAL, no meme template — an office-bureaucracy joke aimed at the grader.",
-    c5: 5, c5Why: "27 chars, one line, nothing to parse, nothing to explain.",
+    c1: 4, c1Why: "For the chat with the scoring AI (appeals only make sense against a grader), but it names an OFFICE, not the two parties in the chat — 'Me & The Guy Who Grades Me' names the chat more directly.",
+    c2: 3, c2Why: "Mock judge #1: '(Closed)' is a bureaucratic LABEL needing a 2-step inference (department closed -> appeal cannot be filed -> denied before filing), not an instant reversal; the payoff is a status, not a new concrete action/image. Dry smile, not a laugh.",
+    c3: 3, c3Why: "Mock judge #1: reads like a Slack channel / office door plate / document title, not a group chat title — '(Closed)' is directory/status format, not chat-title format.",
+    c4: 4, c4Why: "No stock AI gag; the bureaucracy angle is likely fresh for this prompt, but 'closed government office' humour is a common frame in general.",
+    c5: 4, c5Why: "27 chars, one line, clean — but the payoff depends on a small inference, so 'funny with no explanation' is only half true.",
     details: 2, // appeals department, closed
     punchKind: "reversal",
   },
@@ -59,10 +71,10 @@ const CANDIDATES: Candidate[] = [
     id: "cookies",
     text: "I Brought Cookies for the Judge",
     c1: 5, c1Why: "Explicitly for the chat with the judge AI — the bribe is aimed at the grader.",
-    c2: 4, c2Why: "Bribing an AI with cookies it cannot eat is a real joke, but it costs one small inference (the judge has no mouth) before it lands.",
-    c3: 4, c3Why: "Plausible as a chat name, but reads a touch caption-y — a sentence about bringing cookies, not quite a title.",
-    c4: 4, c4Why: "'Bribe the judge' is a known frame; cookies freshen it, but the frame itself is familiar.",
-    c5: 5, c5Why: "33 chars, one clean line.",
+    c2: 4, c2Why: "Mock judge #1: bribing an AI with cookies it cannot eat is a concrete image that lands faster than v1 — the absurdity is visible at once, no reasoning chain, with a clear human (the briber) and a concrete object (cookies).",
+    c3: 3, c3Why: "Mock judge #1: slightly caption-adjacent — a sentence about bringing cookies, a touch less title-like than a plea or 'Me & X'.",
+    c4: 3, c4Why: "Mock judge #1: 'bribe the judge' is a familiar frame; the cookies freshen it, but the frame itself is known.",
+    c5: 5, c5Why: "31 chars, one clean line.",
     details: 2, // cookies, judge
     punchKind: "reversal",
   },
@@ -70,9 +82,9 @@ const CANDIDATES: Candidate[] = [
     id: "dont-grade",
     text: "Don't Grade This Chat",
     c1: 5, c1Why: "Directly addressed to the scoring AI about this very chat — text to the judge is part of the game.",
-    c2: 4, c2Why: "Meta plea: naming the chat 'don't grade it' while the judge is reading it. Funny on first read, but the turn is the plea itself — no second beat.",
+    c2: 3, c2Why: "Meta plea: naming the chat 'don't grade it' while the judge is reading it. One beat only — the turn IS the plea, no second beat, so it caps at 3 under the winner-pattern rule.",
     c3: 4, c3Why: "Imperative title, plausible as a chat name; slightly slogan-adjacent.",
-    c4: 4, c4Why: "Meta-plea is fresh-ish, but 'don't judge me' is a common frame.",
+    c4: 3, c4Why: "'Don't judge me' is a common frame; the meta twist keeps it from 2.",
     c5: 5, c5Why: "21 chars, one clean line.",
     details: 1, // this chat
     punchKind: "reversal",
@@ -94,7 +106,7 @@ const CANDIDATES: Candidate[] = [
     c1: 5, c1Why: "Directly about being scored by the AI in this chat.",
     c2: 3, c2Why: "Honest begging, but no twist and no reversal — the joke is the begging itself, which the setup already states.",
     c3: 5, c3Why: "Perfect chat-title rhythm: a short plea, exactly what someone would set.",
-    c4: 3, c4Why: "Begging the grader is the obvious move; every second entry will beg.",
+    c4: 2, c4Why: "Begging the grader is the single most obvious move in the field — every second entry begs; the most default move caps at 2.",
     c5: 5, c5Why: "26 chars, one clean line.",
     details: 1, // points
     punchKind: "none",
@@ -105,7 +117,7 @@ const CANDIDATES: Candidate[] = [
     c1: 5, c1Why: "Names the two parties of this exact chat: me and the grader.",
     c2: 3, c2Why: "No joke beyond the naming — 'the guy who grades me' states the situation without turning it.",
     c3: 5, c3Why: "Classic group chat rhythm: 'Me & X', exactly how people title chats.",
-    c4: 3, c4Why: "'Me & the AI' framing is the default move for this prompt.",
+    c4: 2, c4Why: "'Me & the AI' is the single most default framing for this prompt; the most default move caps at 2.",
     c5: 5, c5Why: "27 chars, one clean line.",
     details: 1, // the guy who grades me
     punchKind: "none",
@@ -113,7 +125,7 @@ const CANDIDATES: Candidate[] = [
   {
     id: "judge-typing",
     text: "The Judge Is Typing…",
-    c1: 4, c1Why: "About a judge, but could be any judge in any chat — the link to THIS scoring AI is weaker than the others.",
+    c1: 3, c1Why: "About A judge, but could be any judge in any chat — a courtroom or talent-show judge fits too, so the link to THIS scoring AI is weak.",
     c2: 3, c2Why: "Anxiety of the typing indicator is real, but there is no twist — it just states the dread.",
     c3: 5, c3Why: "Perfect chat-title rhythm and length.",
     c4: 4, c4Why: "Typing-indicator dread is fresh for this prompt, not a stock AI gag.",
